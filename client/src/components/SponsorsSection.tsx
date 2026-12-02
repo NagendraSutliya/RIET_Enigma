@@ -1,6 +1,31 @@
 import { ArrowRight, Handshake, ExternalLink, Phone, Mail } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 
+const officialSponsors = [
+  {
+    name: "ElevenLabs",
+    role: "AI Voice & Audio Sponsor",
+    description:
+      "Empowering hackathon builders with state-of-the-art AI voice synthesis, conversational agents, and ultra-realistic audio APIs to build next-gen voice-enabled applications.",
+    logo: "/elevenLab.jpeg",
+    logoBg: "bg-white border-slate-200",
+    badgeStyle: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
+    dotStyle: "bg-emerald-400",
+    glowStyle: "from-emerald-500/10 via-primary/5 to-transparent",
+  },
+  {
+    name: "Hackingly",
+    role: "Ecosystem & Innovation Partner",
+    description:
+      "Hackingly is a next-generation talent and innovation ecosystem empowering businesses through strategic hiring, corporate challenges, hackathons, and industry collaborations.\n\nWe connect exceptional talent, businesses, and opportunities to drive innovation and growth.",
+    logo: "/Hackingly.jpeg",
+    logoBg: "bg-black border-zinc-800",
+    badgeStyle: "border-purple-500/30 bg-purple-500/10 text-purple-400",
+    dotStyle: "bg-purple-400",
+    glowStyle: "from-purple-500/10 via-primary/5 to-transparent",
+  },
+];
+
 // Existing sponsors list preserved for upcoming announcement
 const upcomingSponsors = [
   {
@@ -107,6 +132,48 @@ export default function SponsorsSection() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Official Sponsors Grid (ElevenLabs & Hackingly) */}
+        <div className={`max-w-3xl mx-auto mb-10 grid grid-cols-1 md:grid-cols-2 gap-6 transition-opacity duration-700 ${isVisible ? "opacity-100" : "opacity-0"}`}>
+          {officialSponsors.map((sponsor) => (
+            <div
+              key={sponsor.name}
+              className="border border-border/80 bg-background/90 backdrop-blur-sm p-6 relative overflow-hidden group hover:border-primary/50 transition-all shadow-xl flex flex-col"
+            >
+              {/* Ambient background glow */}
+              <div className={`absolute inset-0 bg-gradient-to-br ${sponsor.glowStyle} pointer-events-none`} />
+
+              <div className="relative z-10 flex flex-col flex-1">
+                {/* Logo Banner */}
+                <div className={`${sponsor.logoBg} border rounded-xl h-24 px-6 py-4 flex items-center justify-center shadow-md group-hover:scale-[1.02] transition-transform duration-300 mb-5`}>
+                  <img
+                    src={sponsor.logo}
+                    alt={`${sponsor.name} - ${sponsor.role}`}
+                    className="max-h-12 w-auto object-contain"
+                  />
+                </div>
+
+                {/* Role Badge */}
+                <div>
+                  <div className={`inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full border ${sponsor.badgeStyle} text-[11px] font-mono uppercase tracking-wider mb-2.5`}>
+                    <span className={`w-1.5 h-1.5 rounded-full ${sponsor.dotStyle} animate-pulse`} />
+                    <span>{sponsor.role}</span>
+                  </div>
+                </div>
+
+                {/* Sponsor Name */}
+                <h3 className="text-xl sm:text-2xl font-serif font-black text-foreground mb-2.5">
+                  {sponsor.name}
+                </h3>
+
+                {/* Sponsor Description */}
+                <p className="text-xs sm:text-sm text-muted-foreground font-mono leading-relaxed whitespace-pre-line">
+                  {sponsor.description}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
 
         {/* Announcing Soon Showcase Card */}
