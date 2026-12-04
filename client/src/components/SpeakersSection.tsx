@@ -5,14 +5,14 @@ import { TechCorner } from "./TechDecorations";
 
 interface ProfilePerson {
   name: string;
-  tagline: string;
+  tagline?: string;
   role: string;
   image: string;
   badge: string;
   panelFooterLabel: string;
   panelLocationLabel: string;
-  brief: string;
-  fullDescription: string;
+  brief?: string;
+  fullDescription?: string;
 }
 
 const judges: ProfilePerson[] = [
@@ -28,6 +28,15 @@ const judges: ProfilePerson[] = [
       "Cleantech innovator & mechanical engineer specializing in biological carbon capture & circular bioenergy.",
     fullDescription:
       'Dr. Mandeep Singh, widely known as "The AlgaeMan," is a cleantech innovator, entrepreneur, and mechanical engineer specializing in biological carbon capture, microalgal biotechnology, and circular waste valorization. He is working as an Associate Professor at UEM, Jaipur. As the co-founder, CEO, and CTO of E-Neuf Green Solutions and E-Neuf Energy, he directs the commercialization of decentralized environmental remediation technologies, industrial decarbonization, and bioenergy platforms. Complementing his industrial leadership, he mentors Agri-Upchar, an agritech venture delivering engineered, crop-residue-derived biochar to revitalize depleted soils, boost organic carbon, and curtail synthetic fertilizer runoff. His flagship research encompasses the Integrated Phycoremediation-Biochar Circular System (IPBCS), a large-scale bi-phasic system treating agricultural groundwater leachate, and the MicroTree project, an IoT-enabled urban photobioreactor for ambient particulate capture and point-source carbon sequestration. A CII-certified Carbon Footprint professional holding a Ph.D. in mechanical engineering, Dr. Singh combines thermal-fluid sciences with applied biotechnology to build scalable, market-driven solutions for global environmental resilience.',
+  },
+  {
+    name: "Vikram Singh",
+    role: "Tech Lead, Hackingly",
+    image: "/Vikram_singh.jpeg",
+    badge: "Hackathon Judge",
+    panelFooterLabel: "Enigma 2.0 Evaluation Panel",
+    panelLocationLabel: "Hackingly",
+    brief: "Leads engineering at Hackingly, turning ideas into scalable products.",
   },
 ];
 
@@ -45,6 +54,23 @@ const mentors: ProfilePerson[] = [
     fullDescription:
       "Aakash is an MNIT Jaipur alumnus (B.Tech ECE Gold Medalist, 2002) and technology entrepreneur with 25+ years of experience across embedded systems, industrial 3D printing, and automotive electronics. He is the Founder & Managing Director of Aha 3D Innovations Pvt. Ltd. (building India's first indigenous 3D printer Reality 3D with early customers like Adobe India, ISRO Mangalyaan team & DRDO MTRDC, one of the world's largest 3D printers Aha Star, and India's first 1:1 scale 3D-printed EV concept Q-Car) and Founder & CEO of Aha Automotive Innovations (creator of NexCruise & CAR.OS). Earlier, he worked across C-DOT, Mentor Graphics, and Vihaan Networks and built research robots at IIT Jodhpur. Honored with the COSIDICI National Award for Outstanding Entrepreneur, India SME 100 Award, and ACMA Excellence Award 2026, he is also Founding President of the Indian Additive Manufacturing Forum (IAMF) and an experienced hackathon jury member and startup mentor.",
   },
+  {
+    name: "Yuvraj Khursija",
+    role: "AI Backend Engineer, Hackingly",
+    image: "/Yuvraj.jpeg",
+    badge: "Hackathon Mentor",
+    panelFooterLabel: "Enigma 2.0 Mentorship Panel",
+    panelLocationLabel: "Hackingly",
+    brief: "Turning experimental prompts into production-grade APIs and scalable backend systems.",
+  },
+  {
+    name: "Deepak Jha",
+    role: "Full Stack Developer, Hackingly",
+    image: "/Deepak.jpeg",
+    badge: "Hackathon Mentor",
+    panelFooterLabel: "Enigma 2.0 Mentorship Panel",
+    panelLocationLabel: "Hackingly",
+  },
 ];
 
 interface ProfileBioCardProps {
@@ -56,11 +82,14 @@ interface ProfileBioCardProps {
 
 function ProfileBioCard({ person, badgeIcon, isExpanded, onToggle }: ProfileBioCardProps) {
   const BadgeIcon = badgeIcon === "award" ? Award : Lightbulb;
+  const hasFullBio = Boolean(person.fullDescription);
 
   return (
     <div
-      className="bg-card/40 border border-border p-6 sm:p-8 text-center group hover:border-primary/50 transition-all duration-300 relative flex flex-col justify-between shadow-sm min-h-[460px] cursor-pointer"
-      onClick={onToggle}
+      className={`bg-card/40 border border-border p-6 sm:p-8 text-center group hover:border-primary/50 transition-all duration-300 relative flex flex-col justify-center shadow-sm min-h-[460px] ${
+        hasFullBio ? "cursor-pointer" : ""
+      }`}
+      onClick={hasFullBio ? onToggle : undefined}
     >
       {/* Default Card Content */}
       <div className="flex flex-col items-center">
@@ -83,9 +112,11 @@ function ProfileBioCard({ person, badgeIcon, isExpanded, onToggle }: ProfileBioC
         <h3 className="text-xl sm:text-2xl font-serif font-bold text-foreground group-hover:text-primary transition-colors">
           {person.name}
         </h3>
-        <p className="text-xs sm:text-sm font-mono text-primary font-semibold mt-1">
-          {person.tagline}
-        </p>
+        {person.tagline && (
+          <p className="text-xs sm:text-sm font-mono text-primary font-semibold mt-1">
+            {person.tagline}
+          </p>
+        )}
         <p className="text-[11px] sm:text-xs font-mono text-muted-foreground mt-1 max-w-xs">
           {person.role}
         </p>
@@ -93,64 +124,70 @@ function ProfileBioCard({ person, badgeIcon, isExpanded, onToggle }: ProfileBioC
         <div className="my-3.5 h-px w-12 bg-border group-hover:bg-primary transition-colors duration-300" />
 
         {/* Brief Intro */}
-        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed text-center px-1">
-          {person.brief}
-        </p>
+        {person.brief && (
+          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed text-center px-1 max-w-sm">
+            {person.brief}
+          </p>
+        )}
       </div>
 
-      {/* Pop-like Message Card on the Side (on desktop, pops out to the right side; on mobile, pops in place) */}
-      <div
-        className={`absolute z-50 rounded-2xl bg-card/98 sm:bg-background/98 backdrop-blur-xl p-5 sm:p-6 text-left shadow-[0_20px_50px_rgba(0,0,0,0.85)] border-2 border-primary/70 flex flex-col justify-between transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)]
-          /* Desktop: pop out to the right side of the card without covering it */
-          md:top-0 md:left-[calc(100%+16px)] md:w-[380px] lg:w-[420px] md:min-h-[460px] md:origin-left
-          /* Invisible hover bridge to eliminate cursor gap */
-          before:hidden md:before:block before:content-[''] before:absolute before:-left-5 before:top-0 before:w-5 before:h-full
-          /* Mobile: card overlay */
-          max-md:inset-2 max-md:origin-center
-          ${
-            isExpanded
-              ? "scale-100 opacity-100 pointer-events-auto"
-              : "scale-90 opacity-0 pointer-events-none group-hover:scale-100 group-hover:opacity-100 group-hover:pointer-events-auto"
-          }`}
-        onClick={(e) => {
-          e.stopPropagation();
-          onToggle();
-        }}
-      >
-        {/* Speech Pointer Notch pointing to the left card on desktop */}
-        <div className="hidden md:block absolute -left-[9px] top-12 w-4 h-4 bg-background/98 border-l-2 border-b-2 border-primary/70 rotate-45 pointer-events-none" />
+      {/* Pop-like Message Card on the Side (only rendered when fullDescription exists) */}
+      {hasFullBio && (
+        <div
+          className={`absolute z-50 rounded-2xl bg-card/98 sm:bg-background/98 backdrop-blur-xl p-5 sm:p-6 text-left shadow-[0_20px_50px_rgba(0,0,0,0.85)] border-2 border-primary/70 flex flex-col justify-between transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)]
+            /* Desktop: pop out to the right side of the card without covering it */
+            md:top-0 md:left-[calc(100%+16px)] md:w-[380px] lg:w-[420px] md:min-h-[460px] md:origin-left
+            /* Invisible hover bridge to eliminate cursor gap */
+            before:hidden md:before:block before:content-[''] before:absolute before:-left-5 before:top-0 before:w-5 before:h-full
+            /* Mobile: card overlay */
+            max-md:inset-2 max-md:origin-center
+            ${
+              isExpanded
+                ? "scale-100 opacity-100 pointer-events-auto"
+                : "scale-90 opacity-0 pointer-events-none group-hover:scale-100 group-hover:opacity-100 group-hover:pointer-events-auto"
+            }`}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggle();
+          }}
+        >
+          {/* Speech Pointer Notch pointing to the left card on desktop */}
+          <div className="hidden md:block absolute -left-[9px] top-12 w-4 h-4 bg-background/98 border-l-2 border-b-2 border-primary/70 rotate-45 pointer-events-none" />
 
-        <div className="flex items-center justify-between pb-3 border-b border-border/70">
-          <div className="flex items-center gap-2.5">
-            <img
-              src={person.image}
-              alt={person.name}
-              className="w-10 h-10 rounded-full object-cover object-top border border-primary/50 shadow-sm flex-shrink-0"
-            />
-            <div>
-              <h4 className="text-sm font-bold text-foreground leading-tight flex flex-wrap items-center gap-1.5">
-                <span>{person.name}</span>
-                <span className="text-[10px] font-mono text-primary font-normal">{person.tagline}</span>
-              </h4>
-              <p className="text-[10px] font-mono text-muted-foreground mt-0.5">
-                {person.role}
-              </p>
+          <div className="flex items-center justify-between pb-3 border-b border-border/70">
+            <div className="flex items-center gap-2.5">
+              <img
+                src={person.image}
+                alt={person.name}
+                className="w-10 h-10 rounded-full object-cover object-top border border-primary/50 shadow-sm flex-shrink-0"
+              />
+              <div>
+                <h4 className="text-sm font-bold text-foreground leading-tight flex flex-wrap items-center gap-1.5">
+                  <span>{person.name}</span>
+                  {person.tagline && (
+                    <span className="text-[10px] font-mono text-primary font-normal">{person.tagline}</span>
+                  )}
+                </h4>
+                <p className="text-[10px] font-mono text-muted-foreground mt-0.5">
+                  {person.role}
+                </p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="my-3 space-y-2 text-xs text-foreground/90 leading-relaxed font-sans overflow-y-auto pr-1 max-h-[300px]">
-          <p>{person.fullDescription}</p>
-        </div>
+          <div className="my-3 space-y-2 text-xs text-foreground/90 leading-relaxed font-sans overflow-y-auto pr-1 max-h-[300px]">
+            <p>{person.fullDescription}</p>
+          </div>
 
-        <div className="pt-2.5 border-t border-border/60 text-[10px] font-mono text-muted-foreground flex items-center justify-between">
-          <span className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-ping" />
-            <span>{person.panelFooterLabel}</span>
-          </span>
-          <span className="text-primary font-semibold">{person.panelLocationLabel}</span>
+          <div className="pt-2.5 border-t border-border/60 text-[10px] font-mono text-muted-foreground flex items-center justify-between">
+            <span className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-ping" />
+              <span>{person.panelFooterLabel}</span>
+            </span>
+            <span className="text-primary font-semibold">{person.panelLocationLabel}</span>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
@@ -206,26 +243,36 @@ export default function SpeakersSection() {
                 onToggle={() => toggleBio(`judge-${idx}`)}
               />
             ))}
+          </div>
 
-            {/* Upcoming Judges Card */}
-            <div className="bg-card/30 border border-border p-6 sm:p-8 text-center group hover:border-primary/50 transition-all flex flex-col items-center justify-center min-h-[460px]">
-              <div className="w-16 h-16 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
-                <Award className="w-8 h-8" />
+          {/* Upcoming Judges Banner */}
+          <div className="max-w-4xl mx-auto mt-6 sm:mt-8">
+            <div className="bg-card/30 border border-border p-6 sm:p-7 group hover:border-primary/50 transition-all flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4">
+                <div className="w-14 h-14 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary flex-shrink-0 group-hover:scale-110 transition-transform">
+                  <Award className="w-7 h-7" />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-primary font-semibold">
+                      Panel In Progress
+                    </span>
+                    <span className="text-muted-foreground/40">•</span>
+                    <span className="text-xs font-mono text-primary font-semibold">
+                      To Be Announced
+                    </span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-serif font-bold text-foreground group-hover:text-primary transition-colors">
+                    More Judges Joining Soon
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-1 max-w-xl">
+                    Distinguished researchers, CTOs, and founders from premier organizations joining the official evaluation board shortly.
+                  </p>
+                </div>
               </div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-primary font-semibold mb-1">
-                Panel In Progress
-              </span>
-              <h3 className="text-xl sm:text-2xl font-serif font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                More Judges
-              </h3>
-              <p className="text-xs sm:text-sm font-mono text-primary mb-3">
-                To Be Announced
-              </p>
-              <p className="text-xs sm:text-sm text-muted-foreground max-w-xs leading-relaxed">
-                Distinguished researchers, CTOs, and founders from premier organizations joining the official evaluation board shortly.
-              </p>
-              <div className="mt-6 inline-flex items-center gap-1.5 text-[11px] font-mono text-muted-foreground/80">
-                <Sparkles className="w-3.5 h-3.5 text-primary" />
+
+              <div className="flex items-center gap-2 px-4 py-2 rounded-md border border-border/80 bg-background/60 text-xs font-mono text-muted-foreground flex-shrink-0">
+                <Sparkles className="w-3.5 h-3.5 text-primary flex-shrink-0" />
                 <span>Revealing Soon</span>
               </div>
             </div>
