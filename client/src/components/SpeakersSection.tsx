@@ -306,9 +306,9 @@ export default function SpeakersSection() {
             </p>
           </div>
 
-          {/* Mentors Grid */}
-          <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {/* Confirmed Mentor Card(s) */}
+          {/* Mentors Grid - all 3 mentors in one line */}
+          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+            {/* Confirmed Mentor Cards */}
             {mentors.map((mentor, idx) => (
               <ProfileBioCard
                 key={mentor.name}
@@ -318,36 +318,43 @@ export default function SpeakersSection() {
                 onToggle={() => toggleBio(`mentor-${idx}`)}
               />
             ))}
+          </div>
 
-            {/* More Industry Mentors Card */}
-            <div className="bg-card/30 border border-border p-6 sm:p-8 text-center group hover:border-primary/50 transition-all flex flex-col items-center justify-between min-h-[460px]">
-              <div className="flex flex-col items-center my-auto">
-                <div className="w-16 h-16 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
-                  <Users className="w-8 h-8" />
+          {/* More Industry Mentors Banner */}
+          <div className="max-w-5xl mx-auto mt-6 sm:mt-8">
+            <div className="bg-card/30 border border-border p-6 sm:p-7 group hover:border-primary/50 transition-all flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4">
+                <div className="w-14 h-14 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary flex-shrink-0 group-hover:scale-110 transition-transform">
+                  <Users className="w-7 h-7" />
                 </div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-primary font-semibold mb-1">
-                  Sprint Support
-                </span>
-                <h3 className="text-xl sm:text-2xl font-serif font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                  More Industry Mentors
-                </h3>
-                <p className="text-xs sm:text-sm font-mono text-primary mb-3">
-                  To Be Announced
-                </p>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm">
-                  Mentors from leading MNCs and high-growth startups assisting teams with debugging, API integrations, and architecture validation.
-                </p>
+                <div>
+                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-primary font-semibold">
+                      Sprint Support
+                    </span>
+                    <span className="text-muted-foreground/40">•</span>
+                    <span className="text-xs font-mono text-primary font-semibold">
+                      To Be Announced
+                    </span>
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-serif font-bold text-foreground group-hover:text-primary transition-colors">
+                    More Industry Mentors
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-1 max-w-xl">
+                    Mentors from leading MNCs and high-growth startups assisting teams with debugging, API integrations, and architecture validation.
+                  </p>
+                </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-border/50 w-full flex items-center justify-center gap-1.5 text-[11px] font-mono text-muted-foreground">
-                <Sparkles className="w-3.5 h-3.5 text-primary" />
-                <span>Additional Mentors Announcing Soon</span>
+              <div className="flex items-center gap-2 px-4 py-2 rounded-md border border-border/80 bg-background/60 text-xs font-mono text-muted-foreground flex-shrink-0">
+                <Sparkles className="w-3.5 h-3.5 text-primary flex-shrink-0" />
+                <span>Announcing Soon</span>
               </div>
             </div>
           </div>
 
           {/* Dedicated Mentorship Round Schedule Banner */}
-          <div className="max-w-4xl mx-auto mt-6 sm:mt-8">
+          <div className="max-w-5xl mx-auto mt-6 sm:mt-8">
             <div className="bg-card/30 border border-border p-6 sm:p-7 group hover:border-primary/50 transition-all flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4">
                 <div className="w-14 h-14 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary flex-shrink-0 group-hover:scale-110 transition-transform">
@@ -360,11 +367,11 @@ export default function SpeakersSection() {
                     </span>
                     <span className="text-muted-foreground/40">•</span>
                     <span className="text-xs font-mono text-primary font-semibold">
-                      Day 1 · 5:00 PM – 7:00 PM
+                      Day 1 · 5:30 PM (1st) &amp; 11:00 PM (2nd)
                     </span>
                   </div>
                   <h3 className="text-lg sm:text-xl font-serif font-bold text-foreground group-hover:text-primary transition-colors">
-                    Mentorship Round
+                    Mentoring Rounds
                   </h3>
                   <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mt-1 max-w-xl">
                     Every team receives dedicated evaluation and guidance in their assigned code rooms to refine their prototype before the midnight sprint.

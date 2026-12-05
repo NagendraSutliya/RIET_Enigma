@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { useTemplate } from "@/context/TemplateContext";
+import { setPendingSectionId, consumePendingSectionId, scrollToSectionById } from "@/lib/navigation";
 
 const navItems = [
   { name: "Home", href: "#home" },
@@ -20,27 +21,43 @@ const navItems = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
   const [activeSection, setActiveSection] = useState<string>("home");
   const { playLaunchAnimation } = useTemplate();
 
   useEffect(() => {
-    // Ensure on page load / refresh the page always starts at the top (Home)
+    const isHomePage = location === "/" || location === "" || location === "/template-1";
+    let scrollTimer: ReturnType<typeof setTimeout> | undefined;
+
     if (typeof window !== "undefined") {
       if ("scrollRestoration" in window.history) {
         window.history.scrollRestoration = "manual";
       }
-      window.scrollTo(0, 0);
-      if (window.location.hash) {
-        window.history.replaceState(null, "", window.location.pathname);
+
+      if (isHomePage) {
+        const pendingSection = consumePendingSectionId();
+        if (pendingSection) {
+          setActiveSection(pendingSection);
+          scrollTimer = setTimeout(() => {
+            scrollToSectionById(pendingSection);
+          }, 80);
+        } else {
+          window.scrollTo(0, 0);
+          if (window.location.hash) {
+            window.history.replaceState(null, "", window.location.pathname);
+          }
+          setActiveSection("home");
+        }
+      } else {
+        window.scrollTo(0, 0);
+        setActiveSection("");
       }
-      setActiveSection("home");
     }
 
     const handleScroll = () => {
       setScrolled(window.scrollY > 12);
 
-      if (location !== "/" && location !== "") return;
+      if (!isHomePage) return;
 
       if (window.scrollY < 80) {
         setActiveSection("home");
@@ -70,38 +87,34 @@ export default function Navbar() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (scrollTimer) clearTimeout(scrollTimer);
+    };
   }, [location]);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
     const id = href.replace("#", "");
+    const isHomePage = location === "/" || location === "" || location === "/template-1";
+    setMenuOpen(false);
+
+    if (!isHomePage) {
+      setPendingSectionId(id);
+      setLocation("/");
+      return;
+    }
+
     if (id === "home") {
-      e.preventDefault();
       setActiveSection("home");
-      setMenuOpen(false);
       window.history.pushState(null, "", "#home");
       playLaunchAnimation();
       return;
     }
 
-    if (location === "/" || location === "") {
-      e.preventDefault();
-      setActiveSection(id);
-      setMenuOpen(false);
-      const element = document.getElementById(id);
-      if (element) {
-        const headerOffset = 110;
-        const elementPosition = element.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: "smooth",
-        });
-        window.history.pushState(null, "", href);
-      }
-    } else {
-      setMenuOpen(false);
-    }
+    setActiveSection(id);
+    scrollToSectionById(id);
+    window.history.pushState(null, "", href);
   };
 
   return (
@@ -118,9 +131,15 @@ export default function Navbar() {
             href="/"
             onClick={(e) => {
               e.preventDefault();
-              setActiveSection("home");
-              window.history.pushState(null, "", "#home");
-              playLaunchAnimation();
+              setMenuOpen(false);
+              if (location === "/" || location === "" || location === "/template-1") {
+                setActiveSection("home");
+                window.history.pushState(null, "", "#home");
+                playLaunchAnimation();
+              } else {
+                setPendingSectionId("home");
+                setLocation("/");
+              }
             }}
             className="flex items-center gap-2.5 sm:gap-3 cursor-pointer group"
           >

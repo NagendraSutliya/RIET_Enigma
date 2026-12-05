@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/Home";
 import Register from "@/pages/Register";
+import Gallery from "@/pages/Gallery";
 import NotFound from "@/pages/not-found";
 import EnhancedLoadingScreen from "@/components/EnhancedLoadingScreen";
 import { TemplateProvider, useTemplate } from "@/context/TemplateContext";
@@ -35,6 +36,7 @@ function Router() {
         <Redirect to="/" />
       </Route>
       <Route path="/register" component={Register} />
+      <Route path="/gallery" component={Gallery} />
       <Route path="/campaign">
         <RedirectToSection section="campaign" />
       </Route>

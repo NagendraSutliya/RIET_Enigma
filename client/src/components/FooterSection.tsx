@@ -11,6 +11,8 @@ import {
   Trophy,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
+import { useLocation } from "wouter";
+import { setPendingSectionId, scrollToSectionById } from "@/lib/navigation";
 
 const quickLinks = [
   { name: "Home", href: "#home" },
@@ -52,8 +54,24 @@ const socialLinks = [
 ];
 
 export default function FooterSection() {
+  const [location, setLocation] = useLocation();
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleQuickLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const id = href.replace("#", "");
+    const isHomePage = location === "/" || location === "" || location === "/template-1";
+
+    if (isHomePage) {
+      scrollToSectionById(id);
+      window.history.pushState(null, "", href);
+    } else {
+      setPendingSectionId(id);
+      setLocation("/");
+    }
   };
 
   return (
@@ -144,7 +162,8 @@ export default function FooterSection() {
                 <a
                   key={link.name}
                   href={link.href}
-                  className="group inline-flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground hover:text-primary transition-colors py-0.5"
+                  onClick={(e) => handleQuickLinkClick(e, link.href)}
+                  className="group inline-flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground hover:text-primary transition-colors py-0.5 cursor-pointer"
                 >
                   <span className="text-primary/50 group-hover:text-primary font-mono text-[10px] transition-colors">
                     &gt;
